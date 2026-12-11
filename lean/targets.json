@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-065937-6354-DimerBoundsThroughOrderFourOnRegularBiconnectedBipartiteGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite regular biconnected bipartite simple graph. Let $N_G(j)$ be the number of matchings of $j$ edges in $G$, and let $\\nu(G)$ be the maximum size of a matching. Put $A_G(j)=\\ln(j!\\,N_G(j))$ for $0\\le j\\le \\nu(G)$. For a function $f$ on the integers, write $(\\Delta f)(j)=f(j+1)-f(j)$ wherever both values are defined, and let $\\Delta^k$ be its $k$-fold iterate.\n\nDoes every such graph satisfy\n$$\n(\\Delta^k A_G)(i)\\le 0\n\\qquad\\text{for all integers } 2\\le k\\le \\min\\{4,\\nu(G)\\},\\quad 0\\le i\\le \\nu(G)-k?\n$$",
+          "title": "Dimer bounds through order four on regular biconnected bipartite graphs",
+          "value": "The question isolates the effect of bipartiteness on low order differences of the logarithms of factorial weighted matching counts. It asks for a uniform bound at every allowed matching size, with the third and fourth orders left to decide after the second order theorem."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限正则双连通二部简单图。令 $N_G(j)$ 为 $G$ 中含 $j$ 条边的匹配数，$\\nu(G)$ 为匹配的最大大小。对 $0\\le j\\le \\nu(G)$，记 $A_G(j)=\\ln(j!\\,N_G(j))$。对定义在整数上的函数 $f$，在相应两值均有定义时，令 $(\\Delta f)(j)=f(j+1)-f(j)$，并记 $\\Delta^k$ 为其 $k$ 次迭代。\n\n是否每个这样的图都满足\n$$\n(\\Delta^k A_G)(i)\\le 0\n\\qquad\\text{对所有整数 } 2\\le k\\le \\min\\{4,\\nu(G)\\},\\quad 0\\le i\\le \\nu(G)-k?\n$$",
+          "title": "正则双连通二部图的二至四阶二聚体界",
+          "value": "本题检验二部性对经阶乘加权的匹配数取对数后的低阶差分有何影响。所求界须在每个允许的匹配大小上成立。二阶情形已有定理，仍待判定的是三阶与四阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paolo Butera",
+          "Paul Federbush",
+          "Mario Pernici"
+        ],
+        "locator": "The bullet headed Open here under What the settlement shows in the fixed TrureTuring dossier. In the paper, see the introductory definition on page two and the end of Section Four, subsection B, followed by the tests in subsection C on page twelve.",
+        "path": "README.md",
+        "prior_credit": "Butera, Federbush and Pernici posed the question for all regular biconnected graphs and reported the bipartite tests. The fixed dossier records the restriction to bipartite graphs as a separate subquestion. The second order bound follows from the inequality of Heilmann and Lieb.",
+        "revision": "6a6cbaa4387455bcce69f163f3f6a8d705016628",
+        "sha256": "fefc79081774aaeb94dfb35119229b144fb99818d57e5ff0ac09aa9e863e548f"
+      },
+      "state": "preparing",
+      "target_digest": "5fa7e796e287b0b7e78751198a4add601f23700076af7c0d4012739313595215"
+    }
+  }
 }
