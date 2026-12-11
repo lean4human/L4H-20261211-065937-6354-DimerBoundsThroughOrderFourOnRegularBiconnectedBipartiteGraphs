@@ -26,15 +26,13 @@
       },
       "source": {
         "authors": [
-          "Paolo Butera",
-          "Paul Federbush",
-          "Mario Pernici"
+          "Trureturing"
         ],
-        "locator": "The bullet headed Open here under What the settlement shows in the fixed TrureTuring dossier. In the paper, see the introductory definition on page two and the end of Section Four, subsection B, followed by the tests in subsection C on page twelve.",
+        "locator": "The Open here item under What the settlement shows in the fixed Trureturing dossier, lines one hundred sixty through one hundred sixty-two. The paper states the parent question at the end of Section Four, subsection B, and reports bipartite tests in subsection C on page twelve.",
         "path": "README.md",
-        "prior_credit": "Butera, Federbush and Pernici posed the question for all regular biconnected graphs and reported the bipartite tests. The fixed dossier records the restriction to bipartite graphs as a separate subquestion. The second order bound follows from the inequality of Heilmann and Lieb.",
-        "revision": "6a6cbaa4387455bcce69f163f3f6a8d705016628",
-        "sha256": "fefc79081774aaeb94dfb35119229b144fb99818d57e5ff0ac09aa9e863e548f"
+        "prior_credit": "Paolo Butera, Paul Federbush and Mario Pernici posed the parent question and tested regular biconnected bipartite graphs. The fixed Trureturing dossier explicitly records the bipartite subquestion. The paper credits Heilmann and Lieb for the inequality underlying the second order case.",
+        "revision": "c26cf48a2df8ed601b1ba5e07373bb5c45ba4930",
+        "sha256": "d3ec8e6794418258b2c39980fb7db86f1a3bcf5c3800826faafe00083f464d3a"
       },
       "state": "preparing",
       "target_digest": "5fa7e796e287b0b7e78751198a4add601f23700076af7c0d4012739313595215"
