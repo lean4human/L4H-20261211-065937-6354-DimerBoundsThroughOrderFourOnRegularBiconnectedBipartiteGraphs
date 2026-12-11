@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph is undirected, with no loops or multiple edges. Regularity means that all vertices have a common degree. The graph is connected and remains connected after deletion of any single vertex.",
+      "id": "finite-regular-biconnected-simple-graphs",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    (∃ d : ℕ, G.IsRegularOfDegree d) →\n    (G.Connected ∧ ∀ v, (G.induce {v}ᶜ).Connected) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its vertices admit a partition into two sets such that every edge joins the two sets.",
+      "id": "bipartite-restriction",
+      "lean_fragment": "    (∃ color : Fin n → Bool, ∀ u v, G.Adj u v → color u ≠ color v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N_G(j)$ be the number of matchings of $j$ edges in $G$, and let $\\nu(G)$ be the maximum size of a matching.",
+      "id": "matching-count",
+      "lean_fragment": "    let matchingCount (j : ℕ) : ℕ :=\n      Nat.card {M : Finset (Sym2 (Fin n)) //\n        M.card = j ∧ (∀ e ∈ M, e ∈ G.edgeSet) ∧\n          (M : Set (Sym2 (Fin n))).Pairwise (fun e f => Disjoint e.toFinset f.toFinset)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An edge matching is an unordered set of pairwise vertex-disjoint edges. The empty matching is counted, so $N_G(0)=1$. Subsets of a maximum matching ensure $N_G(j)>0$ throughout the stated logarithm domain.",
+      "id": "maximum-and-positive-range",
+      "lean_fragment": "    let matchingCount (j : ℕ) : ℕ :=\n      Nat.card {M : Finset (Sym2 (Fin n)) //\n        M.card = j ∧ (∀ e ∈ M, e ∈ G.edgeSet) ∧\n          (M : Set (Sym2 (Fin n))).Pairwise (fun e f => Disjoint e.toFinset f.toFinset)}\n    let matchingNumber : ℕ := sSup {j : ℕ | 0 < matchingCount j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $A_G(j)=\\ln(j!\\,N_G(j))$ for $0\\le j\\le \\nu(G)$.",
+      "id": "factorial-weighted-natural-log",
+      "lean_fragment": "      (fwdDiff 1)^[k]\n        (fun j : ℕ => Real.log ((j.factorial * matchingCount j : ℕ) : ℝ)) i ≤ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a function $f$ on the integers, write $(\\Delta f)(j)=f(j+1)-f(j)$ wherever both values are defined, and let $\\Delta^k$ be its $k$-fold iterate.",
+      "id": "forward-difference",
+      "lean_fragment": "      (fwdDiff 1)^[k]\n        (fun j : ℕ => Real.log ((j.factorial * matchingCount j : ℕ) : ℝ)) i ≤ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(\\Delta^k A_G)(i)\\le 0\n\\qquad\\text{for all integers } 2\\le k\\le \\min\\{4,\\nu(G)\\},\\quad 0\\le i\\le \\nu(G)-k?\n$$",
+      "id": "universal-orders-and-indices",
+      "lean_fragment": "    ∀ k i : ℕ, 2 ≤ k → k ≤ 4 → i + k ≤ matchingNumber →\n      (fwdDiff 1)^[k]\n        (fun j : ℕ => Real.log ((j.factorial * matchingCount j : ℕ) : ℝ)) i ≤ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such graph satisfy\n$$\n(\\Delta^k A_G)(i)\\le 0\n\\qquad\\text{for all integers } 2\\le k\\le \\min\\{4,\\nu(G)\\},\\quad 0\\le i\\le \\nu(G)-k?\n$$",
+      "id": "nonpositive-inequality",
+      "lean_fragment": "    ∀ k i : ℕ, 2 ≤ k → k ≤ 4 → i + k ≤ matchingNumber →\n      (fwdDiff 1)^[k]\n        (fun j : ℕ => Real.log ((j.factorial * matchingCount j : ℕ) : ℝ)) i ≤ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c26cf48a2df8ed601b1ba5e07373bb5c45ba4930",
+  "reading": {
+    "en": {
+      "contribution": "The formulation gives a uniform nonpositive bound to test for the second through fourth forward differences of the natural logarithm of factorial weighted matching counts, at every permissible base index.",
+      "credit": "Paolo Butera, Paul Federbush and Mario Pernici posed the parent question and reported finite tests on regular biconnected bipartite graphs. The fixed Trureturing dossier records the separate bipartite question without naming an individual proposer. The paper derives the second order case from an inequality of Heilmann and Lieb.",
+      "motivation": "The paper relates forward differences of finite graph matching counts to positivity of dimer virial coefficients on infinite lattices. The bipartite subquestion tests whether the low order bound holds throughout a graph class left undecided by the counterexample to the parent question.",
+      "statement": "Let $G$ be a finite regular biconnected bipartite simple graph. Let $N_G(j)$ be the number of matchings of $j$ edges in $G$, and let $\\nu(G)$ be the maximum size of a matching. Put $A_G(j)=\\ln(j!\\,N_G(j))$ for $0\\le j\\le \\nu(G)$. For a function $f$ on the integers, write $(\\Delta f)(j)=f(j+1)-f(j)$ wherever both values are defined, and let $\\Delta^k$ be its $k$-fold iterate.\n\nDoes every such graph satisfy\n$$\n(\\Delta^k A_G)(i)\\le 0\n\\qquad\\text{for all integers } 2\\le k\\le \\min\\{4,\\nu(G)\\},\\quad 0\\le i\\le \\nu(G)-k?\n$$",
+      "title": "Dimer bounds through order four on regular biconnected bipartite graphs"
+    },
+    "zh": {
+      "contribution": "题面提出统一的判定目标，对阶乘加权的匹配数取自然对数后，要求从二阶到四阶的前向差分在每个允许的起始指标处均为非正。",
+      "credit": "保罗·布特拉、保罗·费德布什和马里奥·佩尔尼奇提出总题，并报告正则双连通二部图的有限测试。固定的 Trureturing 档案明确记载二部图子问，未署个人提出者。论文用海尔曼与利布的不等式推出二阶界。",
+      "motivation": "论文把有限图匹配数的前向差分与无限格点二聚体维里系数的正性联系起来。二部图子问考察在总题反例无法裁决的图类中，低阶界是否对所有允许的指标成立。",
+      "statement": "设 $G$ 是有限正则双连通二部简单图。令 $N_G(j)$ 为 $G$ 中含 $j$ 条边的匹配数，$\\nu(G)$ 为匹配的最大大小。对 $0\\le j\\le \\nu(G)$，记 $A_G(j)=\\ln(j!\\,N_G(j))$。对定义在整数上的函数 $f$，在相应两值均有定义时，令 $(\\Delta f)(j)=f(j+1)-f(j)$，并记 $\\Delta^k$ 为其 $k$ 次迭代。\n\n是否每个这样的图都满足\n$$\n(\\Delta^k A_G)(i)\\le 0\n\\qquad\\text{对所有整数 } 2\\le k\\le \\min\\{4,\\nu(G)\\},\\quad 0\\le i\\le \\nu(G)-k?\n$$",
+      "title": "正则双连通二部图的二至四阶二聚体界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-065937-6354-DimerBoundsThroughOrderFourOnRegularBiconnectedBipartiteGraphs",
+  "review_scope": {
+    "boundary_cases": "The empty matching is counted once and the count is positive on the inclusive matching range. No order is allowed when the matching number is below two. A base of zero and a base plus order equal to the matching number are allowed.",
+    "correspondence": {
+      "conclusion": "Every allowed forward difference of orders two through four must be at most zero. A strictly positive difference on one eligible graph and index pair would answer the question negatively.",
+      "correspondence": "The README and the decoded bilingual publication use the same matching count, maximum, factorial weighted logarithm and weak inequality. The Lean guards give the same inclusive order and base index ranges.",
+      "definitions": "The finite simple graph is labeled by a finite initial segment. Its unordered edge sets count matchings. The largest size with positive count determines the range. The function takes the natural logarithm after factorial weighting and the difference uses one forward step.",
+      "hypotheses": "The graph has a common degree, is connected and remains connected after any single vertex deletion, and admits a proper two coloring. Natural indices and the bound on their sum keep all logarithm arguments in range.",
+      "reviewer": "site-review-ZMhE8DQbdp4ZBD7sOqm1iMDZloe9BegJ7DOk9PLZsKY",
+      "scope": "The target is the exact bipartite question recorded in the fixed Trureturing dossier. The paper credits Heilmann and Lieb for the inequality used in the second order case. The fixed parent refutation has a triangle, and the paper reports finite bipartite tests and proofs for particular graph families.",
+      "source_statement": "Page two defines the inequality and both index ranges. On page twelve the final paragraph of Section Four subsection B asks the parent question through order four, and subsection C reports finite bipartite tests. The Open here item in the fixed Trureturing dossier explicitly asks whether there is a bipartite counterexample through order four."
+    },
+    "dependencies": "Mathlib supplies graph, cardinality, factorial, logarithm and forward difference definitions. The historical results establish the second order component and separately refute the unrestricted parent. Neither result is used as an antecedent in the frozen proposition.",
+    "domains": "The vertex count and size indices are natural numbers. The matching counts are natural. The function and differences take real values. Any finite graph may be relabeled by a finite initial segment.",
+    "nonvacuity": "The cycle on eight vertices is regular, bipartite, and remains connected after every vertex deletion. It has matching number four and hence admits all three required orders.",
+    "preparer": "site-publication-c26cf48a2df8ed601b1ba5e07373bb5c45ba4930",
+    "reviewer": "site-review-ZMhE8DQbdp4ZBD7sOqm1iMDZloe9BegJ7DOk9PLZsKY",
+    "source_sha256": "d3ec8e6794418258b2c39980fb7db86f1a3bcf5c3800826faafe00083f464d3a",
+    "target_digest": "5fa7e796e287b0b7e78751198a4add601f23700076af7c0d4012739313595215"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Trureturing"
+    ],
+    "locator": "The Open here item under What the settlement shows in the fixed Trureturing dossier, lines one hundred sixty through one hundred sixty-two. The paper states the parent question at the end of Section Four, subsection B, and reports bipartite tests in subsection C on page twelve.",
+    "path": "README.md",
+    "prior_credit": "Paolo Butera, Paul Federbush and Mario Pernici posed the parent question and tested regular biconnected bipartite graphs. The fixed Trureturing dossier explicitly records the bipartite subquestion. The paper credits Heilmann and Lieb for the inequality underlying the second order case.",
+    "revision": "c26cf48a2df8ed601b1ba5e07373bb5c45ba4930",
+    "sha256": "d3ec8e6794418258b2c39980fb7db86f1a3bcf5c3800826faafe00083f464d3a"
+  },
+  "source_digest": "d3ec8e6794418258b2c39980fb7db86f1a3bcf5c3800826faafe00083f464d3a",
+  "sources": {
+    "README.md": {
+      "sha256": "d3ec8e6794418258b2c39980fb7db86f1a3bcf5c3800826faafe00083f464d3a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    (∃ d : ℕ, G.IsRegularOfDegree d) →\n    (G.Connected ∧ ∀ v, (G.induce {v}ᶜ).Connected) →\n    (∃ color : Fin n → Bool, ∀ u v, G.Adj u v → color u ≠ color v) →\n    let matchingCount (j : ℕ) : ℕ :=\n      Nat.card {M : Finset (Sym2 (Fin n)) //\n        M.card = j ∧ (∀ e ∈ M, e ∈ G.edgeSet) ∧\n          (M : Set (Sym2 (Fin n))).Pairwise (fun e f => Disjoint e.toFinset f.toFinset)}\n    let matchingNumber : ℕ := sSup {j : ℕ | 0 < matchingCount j}\n    ∀ k i : ℕ, 2 ≤ k → k ≤ 4 → i + k ≤ matchingNumber →\n      (fwdDiff 1)^[k]\n        (fun j : ℕ => Real.log ((j.factorial * matchingCount j : ℕ) : ℝ)) i ≤ 0\n",
+    "state": "preparing",
+    "target_digest": "5fa7e796e287b0b7e78751198a4add601f23700076af7c0d4012739313595215"
+  },
+  "target_id": "proposition"
+}
