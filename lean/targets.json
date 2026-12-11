@@ -24,6 +24,30 @@
           "value": "本题检验二部性对经阶乘加权的匹配数取对数后的低阶差分有何影响。所求界须在每个允许的匹配大小上成立。二阶情形已有定理，仍待判定的是三阶与四阶。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty matching is counted once and the count is positive on the inclusive matching range. No order is allowed when the matching number is below two. A base of zero and a base plus order equal to the matching number are allowed.",
+        "correspondence": {
+          "conclusion": "Every allowed forward difference of orders two through four must be at most zero. A strictly positive difference on one eligible graph and index pair would answer the question negatively.",
+          "correspondence": "The README and the decoded bilingual publication use the same matching count, maximum, factorial weighted logarithm and weak inequality. The Lean guards give the same inclusive order and base index ranges.",
+          "definitions": "The finite simple graph is labeled by a finite initial segment. Its unordered edge sets count matchings. The largest size with positive count determines the range. The function takes the natural logarithm after factorial weighting and the difference uses one forward step.",
+          "hypotheses": "The graph has a common degree, is connected and remains connected after any single vertex deletion, and admits a proper two coloring. Natural indices and the bound on their sum keep all logarithm arguments in range.",
+          "reviewer": "site-review-ZMhE8DQbdp4ZBD7sOqm1iMDZloe9BegJ7DOk9PLZsKY",
+          "scope": "The target is the exact bipartite question recorded in the fixed Trureturing dossier. The paper credits Heilmann and Lieb for the inequality used in the second order case. The fixed parent refutation has a triangle, and the paper reports finite bipartite tests and proofs for particular graph families.",
+          "source_statement": "Page two defines the inequality and both index ranges. On page twelve the final paragraph of Section Four subsection B asks the parent question through order four, and subsection C reports finite bipartite tests. The Open here item in the fixed Trureturing dossier explicitly asks whether there is a bipartite counterexample through order four."
+        },
+        "dependencies": "Mathlib supplies graph, cardinality, factorial, logarithm and forward difference definitions. The historical results establish the second order component and separately refute the unrestricted parent. Neither result is used as an antecedent in the frozen proposition.",
+        "domains": "The vertex count and size indices are natural numbers. The matching counts are natural. The function and differences take real values. Any finite graph may be relabeled by a finite initial segment.",
+        "evidence": {
+          "audit_sha256": "e833c863c4ea0e80f8f88dc45360f8164756e9b8e81786c49589495d7a6d5b17",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a743f946c2318a66562bad47028d3555c94d275301da388e5f3d09030464a174"
+        },
+        "nonvacuity": "The cycle on eight vertices is regular, bipartite, and remains connected after every vertex deletion. It has matching number four and hence admits all three required orders.",
+        "preparer": "site-publication-c26cf48a2df8ed601b1ba5e07373bb5c45ba4930",
+        "reviewer": "site-review-ZMhE8DQbdp4ZBD7sOqm1iMDZloe9BegJ7DOk9PLZsKY",
+        "source_sha256": "d3ec8e6794418258b2c39980fb7db86f1a3bcf5c3800826faafe00083f464d3a",
+        "target_digest": "5fa7e796e287b0b7e78751198a4add601f23700076af7c0d4012739313595215"
+      },
       "source": {
         "authors": [
           "Trureturing"
@@ -34,7 +58,7 @@
         "revision": "c26cf48a2df8ed601b1ba5e07373bb5c45ba4930",
         "sha256": "d3ec8e6794418258b2c39980fb7db86f1a3bcf5c3800826faafe00083f464d3a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5fa7e796e287b0b7e78751198a4add601f23700076af7c0d4012739313595215"
     }
   }
