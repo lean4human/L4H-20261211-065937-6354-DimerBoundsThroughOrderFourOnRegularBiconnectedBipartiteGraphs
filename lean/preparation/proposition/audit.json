@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If a convention for biconnected graphs changes whether a graph on at most two vertices is eligible, such a graph still allows no tested order because a matching has at most one edge.",
+      "clause": "finite-regular-biconnected-simple-graphs",
+      "conclusion": "The bound applies to each graph satisfying these antecedents and the bipartite condition recorded separately.",
+      "definitions": "SimpleGraph provides a symmetric loopless relation. Regularity is a common degree. Biconnectedness is connectedness of the graph and each induced complement of a singleton.",
+      "dependencies": "The clause uses finite vertex labeling, simple graph adjacency, regularity and induced subgraph connectedness.",
+      "hypotheses": "The common degree and both connectivity requirements are antecedents. Decidable adjacency is available for every finite graph classically.",
+      "nonvacuity": "The cycle on eight vertices is simple, regular of degree two and connected after deletion of each vertex.",
+      "quantifiers": "The outer quantifier ranges over every natural vertex count and every simple graph on the corresponding finite vertex set. Relabeling realizes every finite simple graph.",
+      "scope_and_credit": "Paolo Butera, Paul Federbush and Mario Pernici ask the parent question for this graph class. The dossier records the extra bipartite restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any eligible graph with a nonempty order range contains edges, so both colors occur even if the partition definition allows an empty part.",
+      "clause": "bipartite-restriction",
+      "conclusion": "The graph bound applies to this bipartite class, and the color function plays no role in the count or the difference.",
+      "definitions": "The two fibers of the Boolean coloring form the parts. Different colors at the ends of every edge make every edge cross that partition.",
+      "dependencies": "This condition uses only graph adjacency and the two elements of Bool, without requiring a chosen canonical coloring or a perfect matching.",
+      "hypotheses": "The existence of a proper two coloring is an additional antecedent on the same finite regular biconnected graph.",
+      "nonvacuity": "Alternating colors around the cycle on eight vertices give both parts and meet all the graph assumptions.",
+      "quantifiers": "For each graph there must exist a single coloring whose edge condition holds for every pair of vertices.",
+      "scope_and_credit": "The Open here item in the fixed Trureturing dossier records this exact question without an individual proposer. The external authors formulated the parent question and report finite tests on the bipartite subclass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the empty set is the unique match. At a size above the maximum there are no matches.",
+      "clause": "matching-count",
+      "conclusion": "The resulting number is the graph matching count used in the natural logarithm of the source.",
+      "definitions": "The subtype is a finite set of unordered vertex pairs in the graph edge set. Distinct edges have disjoint endpoint finsets. Natural cardinality counts these sets once each.",
+      "dependencies": "The definition uses finite sets, unordered vertex pairs, their endpoint sets, the graph edge set and natural cardinality.",
+      "hypotheses": "Each selected pair belongs to the graph edge set. The size condition counts edges, and each pair of distinct edges must have disjoint endpoints.",
+      "nonvacuity": "Every size between zero and the maximum is realized by a subset of a maximum matching.",
+      "quantifiers": "For every natural size the local function counts all admissible edge sets of exactly that size.",
+      "scope_and_credit": "The authors use this count for dimer configurations in the introductory definition of Equation One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the count is one. At the maximum a matching exists. Matching numbers below two leave no permitted order.",
+      "clause": "maximum-and-positive-range",
+      "conclusion": "The matching number bounds the greatest argument reached by every permissible forward difference.",
+      "definitions": "The natural supremum is a maximum because the set of realized sizes is bounded by the number of edges and contains zero.",
+      "dependencies": "The domain argument uses the matching count, the natural supremum, the empty matching and the subset property.",
+      "hypotheses": "Positive count means an admissible matching exists. No further assumption about the graph having a perfect matching is involved.",
+      "nonvacuity": "The eight vertex cycle has a four edge matching realizing its maximum, and subsets give all smaller sizes.",
+      "quantifiers": "For each graph take the largest nonnegative size with positive count. The permissible logarithm inputs range from zero through that maximum.",
+      "scope_and_credit": "The text after Equation One on page two defines the matching number as the maximum number of pairwise disjoint edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both factors are one. The totalization of the Lean logarithm at zero does not affect the allowed differences.",
+      "clause": "factorial-weighted-natural-log",
+      "conclusion": "The value at each permitted argument is the natural logarithm of exactly the factorial weighted matching count.",
+      "definitions": "Lean multiplies the factorial of the argument by the corresponding matching count in the naturals, casts the product to the reals and takes the natural logarithm.",
+      "dependencies": "Mathlib supplies natural factorial, the natural to real coercion and the real logarithm.",
+      "hypotheses": "All sampled counts are positive by the index bounds and the subset property. The factorial is positive at every natural argument.",
+      "nonvacuity": "All inputs through the maximum have a positive matching count, including both ends of the log domain.",
+      "quantifiers": "The inner function is defined at every natural input, and every claimed difference uses only the arguments in the positive matching range.",
+      "scope_and_credit": "One factorial occurs in Equation One on page two. The extra factorial used in Equation Two belongs to the other source question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first base index is zero, and the last argument in the difference can be exactly the matching number.",
+      "clause": "forward-difference",
+      "conclusion": "The value compared with zero is the iterated forward difference evaluated at the specified base index.",
+      "definitions": "A single step subtracts the current value from the next value. The Lean operation is the iteration of this unit step operator.",
+      "dependencies": "Mathlib supplies the unit step forward difference and function iteration on the indicated domain and codomain.",
+      "hypotheses": "The indices are natural and the function values are real. The bound on base plus order ensures that every sample belongs to the log domain.",
+      "nonvacuity": "All shifts for a fourth difference starting at zero exist on the cycle on eight vertices.",
+      "quantifiers": "The forward difference acts on the size index and is iterated the stated number of times for each permitted order.",
+      "scope_and_credit": "The source defines the forward difference in the introduction and applies it to the matching count sequence in Equation One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A matching number below two leaves no permitted order. If the order equals the matching number then the base index is zero.",
+      "clause": "universal-orders-and-indices",
+      "conclusion": "Each permitted pair must satisfy the displayed inequality, including both endpoints of each permitted range.",
+      "definitions": "Natural indices are nonnegative. With the order bound of four, the sum guard gives exactly the upper order bound by the matching number and the inclusive upper base index by the matching number minus the order.",
+      "dependencies": "The conditions use natural addition and order, together with the matching number. Natural indices omit precisely the forbidden negative integers.",
+      "hypotheses": "The order is at least two and at most four. Base index plus order is at most the matching number of the same graph.",
+      "nonvacuity": "The cycle on eight vertices realizes every order from two through four and admits base index zero for every order.",
+      "quantifiers": "The order and base index are universally quantified as natural numbers, with the antecedents selecting their admissible pairs.",
+      "scope_and_credit": "Equation One gives the index ranges and the parent question adds the order cap of four. The dossier carries this range into the bipartite subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second order is retained as a component. The third and fourth orders and the rightmost permitted base index remain included.",
+      "clause": "nonpositive-inequality",
+      "conclusion": "The iterated difference must be nonpositive. This agrees with Equation One and with the strictly positive violation asked about in the dossier.",
+      "definitions": "The comparison is between a real valued iterated difference and real zero. Equality satisfies the weak bound.",
+      "dependencies": "The inequality uses the matching count and maximum size, the natural log, the real order and iteration of the forward difference.",
+      "hypotheses": "The graph and index hypotheses are the only antecedents. The degree and number of vertices are unrestricted within that class.",
+      "nonvacuity": "The eight vertex cycle meets the graph hypotheses and admits fourth order at base index zero, so the quantified higher order range is genuinely nonempty.",
+      "quantifiers": "The inequality applies to every admissible graph, order and base index. One admissible positive difference would refute the statement.",
+      "scope_and_credit": "Heilmann and Lieb underpin the second order result. The bipartite experiments and special cases cover limited classes. The counterexample to the parent contains a triangle and cannot supply a bipartite violation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a743f946c2318a66562bad47028d3555c94d275301da388e5f3d09030464a174",
+  "repository": "lean4human/L4H-20261211-065937-6354-DimerBoundsThroughOrderFourOnRegularBiconnectedBipartiteGraphs",
+  "reviewer_operation": "site-review-ZMhE8DQbdp4ZBD7sOqm1iMDZloe9BegJ7DOk9PLZsKY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed dossier explicitly asks whether a regular biconnected bipartite graph violates the first inequality through order four. The complete frozen statement takes the universal nonpositive form of this question, so its negation is precisely an eligible strictly positive violation. The graph class, matching counts, maximal matching size, single factorial, natural logarithm, unit forward step and both inclusive index ranges are accounted for. Page two fixes the formula and admissible indices, and the end of subsection B on page twelve fixes the order cap for the parent. Subsection C reports finite tests. The dossier carries the bipartite restriction. The paper establishes the second order component separately, and the known refutation without the bipartite restriction does not decide the frozen target.",
+  "source_digest": "d3ec8e6794418258b2c39980fb7db86f1a3bcf5c3800826faafe00083f464d3a",
+  "target_id": "proposition"
+}
